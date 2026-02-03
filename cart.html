@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+  body { background-color: white; font-family: Arial; }
+
+  .cart-item {
+      display: flex;
+      align-items: center;
+      background: #f7f7f7;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+  }
+  .cart-item img {
+      width: 90px;
+      border-radius: 8px;
+      margin-right: 20px;
+  }
+  .item-details { flex: 1; }
+
+  .qty-box {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+  }
+  .qty-btn {
+      padding: 5px 10px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+  }
+  .qty-num {
+      margin: 0 10px;
+      font-size: 18px;
+      font-weight: bold;
+  }
+
+  .remove-btn, .save-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 10px;
+  }
+  .remove-btn { background: red; color: white; }
+  .save-btn { background: orange; color: white; }
+
+  .total-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #222;
+      color: white;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 20px;
+  }
+
+  .checkout-btn {
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: green;
+      color: white;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+  }
+
+  .checkoutBtn {
+    width: 100%;
+    padding: 15px;
+    background: #ff6a00;
+    color: white;
+    border: none;
+    font-size: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.checkoutBtn:hover {
+    background: #e25d00;
+}
+
+</style>
+</head>
+<body>
+
+   <nav class="navbar">
+    <img src="DN_logo-removebg-preview.png" alt="" class="navimglogo">
+    <!-- <input type="text" placeholder="Search in Items" class="input1" id="searchBox"> -->
+       <input type="text" id="searchInput" placeholder="Search items…">
+    <i class="fa fa-search" id="search"></i>
+    <div class="menu-toggle" id="menuBtn">☰</div>
+    <ul class="nav-links" id="navLinks">
+  
+        <li><a href="home.html">🏠 Home </a></li>
+    <li><a href="home.html">ℹ️ About</a></li>
+    <li><a href="home.html">🛍️ Products</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+
+    <li><a href="cart.html">🛒 Cart <span id="cart-count">0</span></a></li>
+
+    
+      <button id="logoutbtnD" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+
+    </ul>
+  </nav>
+ 
+
+  <!-- sidebar mobile only -->
+  <div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <a href="home.html">🏠 Home</a>
+    <a href="#">ℹ️ About</a>
+    <a href="product.html">🛍️ Products</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+    <button id="logoutbtnM" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+
+
+<h1>Your Cart</h1>
+
+<div id="cart-container"></div>
+
+<div id="total" class="total-box"></div>
+
+<button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout</button>
+
+<!-- <button onclick="goToCheckout()" class="checkoutBtn">Proceed to Checkout</button> -->
+
+
+<script>
+
+    function goToCheckout() {
+    window.location.href = "checkout.html";
+}
+
+// ---------------- CART SYSTEM ---------------- //
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const container = document.getElementById("cart-container");
+const totalBox = document.getElementById("total");
+
+// Cart Badge Update
+function updateCartCount() {
+    let totalQty = 0;
+    cart.forEach(item => totalQty += item.qty);
+    document.querySelectorAll("#cart-count").forEach(c => c.innerText = totalQty);
+}
+updateCartCount();
+
+function updateWishlistCount() {
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.querySelectorAll("#wish-count").forEach(w => w.innerText = wishlist.length);
+}
+updateWishlistCount();
+
+
+
+// Display Cart Items
+function displayCart() {
+    container.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<h2>Your cart is empty!</h2>";
+        totalBox.innerHTML = "";
+        document.querySelector(".checkout-btn").style.display = "none";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        container.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image}">
+                
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p>Price: Rs. ${item.price}</p>
+
+                    <div class="qty-box">
+                        <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+                        <span class="qty-num">${item.qty}</span>
+                        <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+                    </div>
+                </div>
+
+                <button class="save-btn" onclick="saveForLater(${index})">Save</button>
+                <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    totalBox.innerHTML = `Total Amount: Rs. ${total}`;
+}
+
+
+// Increase Quantity
+function increaseQty(i) {
+    cart[i].qty++;
+    updateStorage();
+}
+
+
+// Decrease Quantity
+function decreaseQty(i) {
+    if (cart[i].qty > 1) {
+        cart[i].qty--;
+    } else {
+        cart.splice(i, 1);
+    }
+    updateStorage();
+}
+
+
+// Remove Item
+function removeItem(i) {
+    cart.splice(i, 1);
+    updateStorage();
+}
+
+
+// Save For Later
+function saveForLater(i) {
+    wishlist.push(cart[i]);
+    cart.splice(i, 1);
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateStorage();
+}
+
+
+// Update and refresh
+function updateStorage() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    displayCart();
+}
+
+
+// Go Checkout
+function goCheckout() {
+    window.location.href = "checkout.html";
+}
+
+
+displayCart();
+
+
+</script>
+
+</body>
+</html>

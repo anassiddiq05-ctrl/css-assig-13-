@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+    <style>
+        body { text-align: center; padding: 40px; font-family: sans-serif; }
+        .msg {
+            background: #e6ffe8;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 22px;
+        }
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            background: #ff6a00;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="msg">
+        <h2>🎉 Order Placed Successfully!</h2>
+        <p>Thank you for shopping with us.</p>
+    </div>
+
+    <button onclick="goHome()">Continue Shopping</button>
+
+<script>
+function goHome() {
+    localStorage.removeItem("cartItems");
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

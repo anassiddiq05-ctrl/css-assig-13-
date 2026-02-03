@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Nazrana - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+     background: rgb(20, 1, 1);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- html login page work -->
+  <img src="DN_logo-removebg-preview.png" alt=""  class="logoimglogin">
+  <div class="wellcome"><h3 class="head1">Welcome To</h3>
+  <h2 class="head2">Dream Nazrana</h2>
+  <p class="para1">Log in to continue your fashion journey with us.</p>
+
+  <button class="createbtn">Create account</button>
+
+  <form onsubmit="login(event)">
+      <input type="email" id="email"  placeholder=" Email address " class="logininput"   required>
+      <input type="password" id="password" placeholder="Password" class="logininput" required>
+      <span id="eye">👁️</span>
+      <button type="submit" class="signbtn">Sign In</button>
+  </form>
+</div>
+
+<!-- End login page work -->
+
+
+
+<!-- javascript show and hide password function -->
+ <script>
+
+const pass = document.getElementById('password');
+const eye = document.getElementById('eye')
+
+eye.addEventListener("click", ()=>{
+  pass.type = pass.type === "password" ? "text" : "password";
+});
+
+// login function
+
+function login(event) {
+  event.preventDefault();
+  
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let userFound = users.find(u => u.email === email && u.password === password);
+
+  if (userFound) {
+    localStorage.setItem("loggedIn", "true");
+    alert("Login successful!");
+    window.location.href = "home.html";
+  } 
+  else {
+    users.push({ email: email, password: password });
+
+    // update localStorage
+    localStorage.setItem("users", JSON.stringify(users));
+
+    localStorage.setItem("loggedIn", "true");
+    alert("New account created! Welcome " + email);
+    window.location.href = "home.html";
+  }
+}
+
+</script>
+
+
+<!-- <script src="app.js"></script> -->
+</body>
+</html>

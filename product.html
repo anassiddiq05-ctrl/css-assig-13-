@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <nav class="navbar">
+    <img src="DN_logo-removebg-preview.png" alt="" class="navimglogo">
+    <!-- <input type="text" placeholder="Search in Items" class="input1" id="searchBox"> -->
+       <input type="text" id="searchInput" placeholder="Search items…">
+    <i class="fa fa-search" id="search"></i>
+    <div class="menu-toggle" id="menuBtn">☰</div>
+    <ul class="nav-links" id="navLinks">
+  
+        <li><a href="home.html">🏠 Home </a></li>
+    <li><a href="home.html">ℹ️ About</a></li>
+    <li><a href="home.html">🛍️ Products</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+
+    <li><a href="cart.html">🛒 Cart <span id="cart-count">0</span></a></li>
+
+    
+      <button id="logoutbtnD" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+
+    </ul>
+  </nav>
+  
+
+  <!-- sidebar mobile only -->
+  <div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <a href="home.html">🏠 Home</a>
+    <a href="#">ℹ️ About</a>
+    <a href="product.html">🛍️ Products</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+    <button id="logoutbtnM" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+
+  <script>
+     const menuBtn = document.getElementById("menuBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const sideMenu = document.getElementById("sideMenu");
+
+    menuBtn.onclick = () => {
+      sideMenu.classList.add("active");
+    };
+
+    closeBtn.onclick = () => {
+      sideMenu.classList.remove("active");
+    };
+  </script>
+
+
+  <!-- html Next page Products nav-->
+<div class="container">
+    <header class="head">
+      <div class="logo">
+        <h1>Dream Nazrana</h1>
+        <p>Quality clothes • Men • Women • Kids</p>
+      </div>
+      <div class="badge">Static Catalog</div>
+    </header>
+
+<main>
+<!-- End product nav -->
+
+
+<!-- html filter bar products work -->
+  <div class="filter-bar">
+    
+    <select id="filterCategory">
+        <option value="All">All Categories</option>
+        <option value="Men">Mens</option>
+        <option value="Women">Womens</option>
+        <option value="Kids">Kids</option>
+    </select>
+
+    <input type="range" id="priceRange" min="0" max="5000" value="5000" step="100">
+    <span class="price-label">Max: Rs <span id="priceValue">5000</span></span>
+
+    <select id="sortSelect">
+        <option value="none">Sort by</option>
+        <option value="low-high">Price: Low → High</option>
+        <option value="high-low">Price: High → Low</option>
+    </select>
+
+
+</div>
+<!-- End filter bar products work -->
+
+
+<!-- html card products work -->
+      <div class="grid">
+  
+  
+  
+  <!-- 6 -->
+  
+  <article class="card" onclick="openModal(0)" data-category="Men" data-price="4500">
+    <div class="img"><img src="Gents Winter Hoodies/Men's Softshell jacket.avif" alt="Men Item 3"></div>
+    <div class="body">
+      <div class="cat">Men</div>
+      <h3 class="title">Men's Softshell Jacket</h3>
+      <div class="desc">Multi-Pocket Hooded Coat , Windproof Outdoor Jacket</div>
+      <div class="meta"><div class="price">Rs. 4500</div><div class="stars">⭐⭐⭐☆☆</div></div>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+  </article>
+  
+  <!-- 7 -->
+
+  <article class="card" onclick="openModal(1)" data-category="Kids" data-price="5000">
+    <div class="img"><img src="Gents Winter Hoodies/Men's spring autumn hoddie.avif" alt="Men Item 2"></div>
+    <div class="body">
+      <div class="cat">KIDS</div>
+      <h3 class="title">Men's Spring Automn</h3>
+      <div class="desc">New Hooded Thin Jacket Men's Outdoor Warm Storm Jacket.</div>
+      <div class="meta"><div class="price">Rs. 5000</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+  </article>
+
+  <!-- 8 -->
+
+  <article class="card" onclick="openModal(2)" data-category="Kids" data-price="3999">
+    <div class="img"><img src="Gents Winter Hoodies/zipper design hoddie.avif" alt="Men Item 2"></div>
+    <div class="body">
+      <div class="cat">KIDS</div>
+      <h3 class="title">Men's Zipper Design Hoddie</h3>
+      <div class="desc">New Autumn and Winter Men's Zipper Design Hoodie .</div>
+      <div class="meta"><div class="price">Rs. 3999</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+  </article>
+  
+  <!-- 9 -->
+  
+  <article class="card" onclick="openModal(3)" data-category="Kids" data-price="4999">
+    <div class="img"><img src="Gents Winter Hoodies/red gradient color hoddie.avif" alt="Men Item 2"></div>
+    <div class="body">
+      <div class="cat">KIDS</div>
+      <h3 class="title">Men's Gradient Color Stylish</h3>
+      <div class="desc">Autumn and Winter Black and Red Gradient Color .</div>
+      <div class="meta"><div class="price">Rs. 4999</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+      <button class="add-cart">Add to Cart</button>
+    </div>
+  </article>
+
+  <!-- 10 -->
+
+  <article class="card" onclick="openModal(4)" data-category="Men" data-price="4500">
+    <div class="img"><img src="Gents Winter Hoodies/3D shark graphic hoddie.avif" alt="Men Item 4"></div>
+    <div class="body">
+      <div class="cat">Men</div>
+      <h3 class="title">3D Shark Graphic Hoodie</h3>
+      <div class="desc">Men'S 3D Shark Graphic Hoodie - Black Long Sleeve Casual....</div>
+      <div class="meta"><div class="price">Rs. 4500</div><div class="stars">⭐⭐⭐⭐⭐</div></div>
+       <button class="add-cart">Add to Cart</button>
+    </div>
+  </article>
+        <!-- 1 -->
+        
+        <article class="card" onclick="openModal(5)" data-category="Kids" data-price="2799">
+          <div class="img"><img src="Mens Casual Jackets/Leather Fashion Jacket.jpg" alt="Men Item 2"></div>
+          <div class="body">
+            <div class="cat">KIDS</div>
+            <h3 class="title">Leather Classic Brown Jacket</h3>
+            <div class="desc">Durable denim jacket with soft lining — perfect for layering.</div>
+            <div class="meta"><div class="price">Rs. 2799</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+            <button class="add-cart">Add to Cart</button>
+            </div>
+          </article>
+          
+          <!-- 2 -->
+          <article class="card" onclick="openModal(6)" data-category="Kids" data-price="2799">
+           <div class="img"><img src="Gents Winter Hoodies/Gents winter hoodies 2.jpg" alt="Men Item 2"></div>
+          <div class="body">
+            <div class="cat">KIDS</div>
+            <h3 class="title">Classic Denim Jacket</h3>
+            <div class="desc">Durable denim jacket with soft lining — perfect for layering.</div>
+            <div class="meta"><div class="price">Rs. 2799</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+
+        <article class="card" onclick="openModal(7)" data-category="Men" data-price="5000">
+          <div class="img"><img src="Gents Winter Hoodies/Mens Winter Blue fashion hoddies.avif" alt="Men Item 1"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">Mens's Winter Hoddie Jacket</h3>
+            <div class="desc">Men's Winter Fleece-Lined Thick Warm Hoodie Jacket,</div>
+            <div class="meta"><div class="price">Rs. 5000</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+        
+        <!-- 4 -->
+
+        <article class="card" onclick="openModal(8)" data-category="Kids" data-price="3999">
+          <div class="img"><img src="Gents Winter Hoodies/3 Pack Set of hoddies.avif" alt="Men Item 2"></div>
+          <div class="body">
+            <div class="cat">KIDS</div>
+            <h3 class="title">3 Pack of set Hoddies</h3>
+            <div class="desc">Hooded Long Sleeve Sweatshirts With Kangaroo Pocket...</div>
+            <div class="meta"><div class="price">Rs. 3999</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+        
+        <!-- 5 -->
+
+        <article class="card" onclick="openModal(9)" data-category="Men" data-price="5999">
+          <div class="img"><img src="Gents Winter Hoodies/2 Piece of set.avif" alt="Men Item 2"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">2 Piece of set</h3>
+            <div class="desc"> Casual Crew Neck Long-Sleeved Hooded Sweatshirt.</div>
+            <div class="meta"><div class="price">Rs. 5999</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+            </div>
+        </article>
+        
+        
+        <article class="card" onclick="openModal(10)" data-category="Men" data-price="3199">
+          <div class="img"><img src="Gents Winter Hoodies/New creeek Two piece.avif" alt="Men Item 5"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">Crew Neck 2 piece of set
+            <div class="desc">Men'S Two-Piece Set, Casual Crew Neck Long-Sleeved Hooded.</div>
+            <div class="meta"><div class="price">Rs. 3199</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+            </div>
+          </article>
+          
+          <article class="card" onclick="openModal(11)" data-category="Men" data-price="2299">
+           <div class="img"><img src="shirts/long sleeve shirts.avif" alt="Men Item 2"></div>
+           <div class="body">
+             <div class="cat">Men</div>
+             <h3 class="title">Classic Denim Jacket</h3>
+             <div class="desc">Gradient Print Collar Long Sleeve Shirt and Pants Fashion Set.</div>
+             <div class="meta"><div class="price">Rs. 2299</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+              <button class="add-cart">Add to Cart</button>
+           </div>
+         </article>
+       
+        <article class="card" onclick="openModal(12)" data-category="Men" data-price="1849">
+          <div class="img"><img src="shirts/trousers casual suits men.avif" alt="Men Item 6"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">Casual Suit's Men</h3>
+            <div class="desc">Black Trousers Casual Suit Men's Outdoor Sports Leisure Vacation.</div>
+            <div class="meta"><div class="price">Rs. 1849</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(13)" data-category="Men" data-price="2799">
+          <div class="img"><img src="shirts/Regular fit all season.avif" alt="Men Item 7"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">French Striped Casual Men's</h3>
+            <div class="desc">Men'S French Striped Casual Two-Piece Set .</div>
+            <div class="meta"><div class="price">Rs. 2799</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(14)" data-category="Men" data-price="1399">
+          <div class="img"><img src="kids clothes/2 piece all season outfit.avif" alt="Men Item 8"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">kid's Traditional Cultural Outfit</h3>
+            <div class="desc">Traditional Cultural Outfit, Dishki Boys' Set, Long-Sleeve.</div>
+            <div class="meta"><div class="price">Rs. 1399</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(15)" data-category="Men" data-price="1499">
+          <div class="img"><img src="kids clothes/arabic tradional kurta.avif" alt="Men Item 9"></div>
+          <div class="body">
+            <div class="cat">Men</div>
+            <h3 class="title">Arabic dress with collar</h3>
+            <div class="desc">' Arabic Traditional Islamic Robe - Elegant White Long Sleeve .</div>
+            <div class="meta"><div class="price">Rs. 1499</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(16)" data-category="Men" data-price="1299">
+          <div class="img"><img src="kids clothes/full length arabian white kurta.avif" alt="Men Item 10"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Arabic white casual wear</h3>
+            <div class="desc">- Full-Length Islamic Dress for Hajj, Eid, Ramadan & Casual Wear.</div>
+            <div class="meta"><div class="price">Rs. 1299</div><div class="stars">⭐⭐⭐⭐⭐</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(17)" data-category="Women" data-price="1599">
+          <div class="img"><img src="kids clothes/kids boys elegent.avif" alt="Women Item 1"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Boys black wear </h3>
+            <div class="desc">Boys' Elegant Black Middle Eastern Traditional Set & Long Sleeve.</div>
+            <div class="meta"><div class="price">Rs. 1599</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(18)" data-category="Women" data-price="1599">
+          <div class="img"><img src="kids clothes/kids white elegent.avif" alt="Women Item 2"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Boy's white wear </h3>
+            <div class="desc">Boys' Elegant white Middle Eastern Traditional Set & Long Sleeve.</div>
+            <div class="meta"><div class="price">Rs. 1599</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(19)" data-category="Women" data-price="1199">
+          <div class="img"><img src="kids clothes/Solid color white arabic.avif" alt="Women Item 3"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Kid's arabic wear</h3>
+            <div class="desc">Boys' Middle Eastern Arab | Solid Color with Pocket,.</div>
+            <div class="meta"><div class="price">Rs. 1199</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(20)" data-category="Women" data-price="1299">
+          <div class="img"><img src="kids clothes/brown trousal outfit.avif" alt="Women Item 4"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Brown's wear</h3>
+            <div class="desc">Trousers Casual Outfit, for Outdoor for boy's.</div>
+            <div class="meta"><div class="price">Rs. 1299</div><div class="stars">⭐⭐⭐⭐⭐</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(21)" data-category="Women" data-price="4099">
+          <div class="img"><img src="kids clothes/turkish tradional clothing.avif" alt="Women Item 5"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Turkish tradional wearing</h3>
+            <div class="desc">Middle Eastern Muslim Arab Dubai Turkish Traditional Clothing.</div>
+            <div class="meta"><div class="price">Rs. 4099</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(22)" data-category="Women" data-price="1099">
+          <div class="img"><img src="kids clothes/east long sleeve arabic.avif" alt="Women Item 6"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Casual Ethnic Style </h3>
+            <div class="desc">Ramadan Boys Middle East Long Sleeve Arab Dubai Cloth,.</div>
+            <div class="meta"><div class="price">Rs. 1099</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(23)" data-category="Women" data-price="849">
+          <div class="img"><img src="Gents Winter Hoodies/Gents winter hoodies 1.jpg" alt="Women Item 7"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Comfort Leggings</h3>
+            <div class="desc">High-waist leggings with four-way stretch for workouts.</div>
+            <div class="meta"><div class="price">Rs. 849</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(24)" data-category="Women" data-price="1299">
+          <div class="img"><img src="Gents Winter Hoodies/zipper design hoddie.avif" alt="Women Item 8"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Knit Cardigan</h3>
+            <div class="desc">Soft knit cardigan with relaxed fit and button closure.</div>
+            <div class="meta"><div class="price">Rs. 1299</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(25)" data-category="Women" data-price="499">
+          <div class="img"><img src="shirts/long sleeve shirts.avif" alt="Women Item 9"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Statement Necklace</h3>
+            <div class="desc">Eye-catching necklace with mixed metals and stones.</div>
+            <div class="meta"><div class="price">Rs. 499</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(26)" data-category="Women" data-price="1799">
+          <div class="img"><img src="shirts/Regular fit all season.avif" alt="Women Item 10"></div>
+          <div class="body">
+            <div class="cat">Women</div>
+            <h3 class="title">Wrap Dress</h3>
+            <div class="desc">Universal fit wrap dress — flattering and comfortable.</div>
+            <div class="meta"><div class="price">Rs. 1799</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(27)" data-category="Kids" data-price="699">
+          <div class="img"><img src="kids clothes/Solid color white arabic.avif" alt="Kids Item 1"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Playful Hoodie</h3>
+            <div class="desc">Soft cotton hoodie with fun print for active kids.</div>
+            <div class="meta"><div class="price">Rs. 699</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+
+        <article class="card" onclick="openModal(28)" data-category="Kids" data-price="449">
+          <div class="img"><img src="kids clothes/turkish tradional clothing.avif" alt="Kids Item 2"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">School Shorts</h3>
+            <div class="desc">Durable school shorts made from wrinkle-resistant fabric.</div>
+            <div class="meta"><div class="price">Rs. 449</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(29)" data-category="Kids" data-price="799">
+          <div class="img"><img src="kids clothes/arabic tradional kurta.avif" alt="Kids Item 3"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Cute Dress</h3>
+            <div class="desc">Adorable party dress with soft lining and easy closure.</div>
+            <div class="meta"><div class="price">Rs. 799</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(30)" data-category="Kids" data-price="999">
+          <div class="img"><img src="kids clothes/brown trousal outfit.avif" alt="Kids Item 4"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">T-shirt Pack</h3>
+            <div class="desc">Value pack of colorful tees with soft seams for comfort.</div>
+            <div class="meta"><div class="price">Rs. 999</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(31)" data-category="Kids" data-price="549">
+          <div class="img"><img src="kids clothes/kids white elegent.avif" alt="Kids Item 5"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Jogger Pants</h3>
+            <div class="desc">Flexible joggers with elastic waist and reinforced knees.</div>
+            <div class="meta"><div class="price">Rs. 549</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(32)" data-category="Kids" data-price="899">
+          <div class="img"><img src="Womens Clothes/Dress for wedding.avif" alt="Kids Item 6"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Raincoat</h3>
+            <div class="desc">Waterproof raincoat with reflective trims for safety.</div>
+            <div class="meta"><div class="price">Rs. 899</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(33)" data-category="Kids" data-price="1199">
+          <div class="img"><img src="Gents Winter Hoodies/red gradient color hoddie.avif" alt="Kids Item 7"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">School Backpack</h3>
+            <div class="desc">Ergonomic backpack with roomy compartments and padded straps.</div>
+            <div class="meta"><div class="price">Rs. 1199</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(34)" data-category="Kids" data-price="599">
+          <div class="img"><img src="Gents Winter Hoodies/2 Piece of set.avif" alt="Kids Item 8"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Pajama Set</h3>
+            <div class="desc">Soft pajama set in breathable cotton for bedtime comfort.</div>
+            <div class="meta"><div class="price">Rs. 599</div><div class="stars">⭐⭐⭐☆☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+       
+        <article class="card" onclick="openModal(35)" data-category="Kids" data-price="1099">
+          <div class="img"><img src="Gents Winter Hoodies/Mens Winter Blue fashion hoddies.avif" alt="Kids Item 9"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Sneakers</h3>
+            <div class="desc">Lightweight sneakers with non-slip soles for active play.</div>
+            <div class="meta"><div class="price">Rs. 1099</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        
+        <article class="card" onclick="openModal(36)" data-category="Kids" data-price="899">
+          <div class="img"><img src="shirts/trousers casual suits men.avif" alt="Kids Item 10"></div>
+          <div class="body">
+            <div class="cat">Kids</div>
+            <h3 class="title">Festive Kurta</h3>
+            <div class="desc">Traditional kurta with easy wash fabric — great for celebrations.</div>
+            <div class="meta"><div class="price">Rs. 899</div><div class="stars">⭐⭐⭐⭐☆</div></div>
+             <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+      </div>
+    </main>
+    <!-- End card product work -->
+
+    <script>
+ // -------- CART SYSTEM WITH QUANTITY -------- //
+
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Cart count update function
+function updateCartCount() {
+    let totalQty = 0;
+    cart.forEach(item => totalQty += item.qty);
+    document.querySelectorAll("#cart-count").forEach(c => c.innerText = totalQty);
+}
+updateCartCount();
+
+
+// Add to Cart Buttons
+const buttons = document.querySelectorAll(".add-cart");
+
+buttons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+
+        const card = btn.closest(".card");
+
+        // Product Data
+        const name = card.querySelector(".title").innerText;
+        const price = card.querySelector(".price").innerText.replace("Rs. ", "").trim();
+        const image = card.querySelector(".img img").src;
+
+        // Check if item already exists in cart
+        const existing = cart.find(i => i.name === name);
+
+        if (existing) {
+            existing.qty += 1; // increase quantity
+        } else {
+            cart.push({
+                name,
+                price: parseInt(price),
+                image,
+                qty: 1
+            });
+        }
+
+        // Update storage
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Update cart badge
+        updateCartCount();
+
+        // Alert / Toast  
+       
+    });
+});
+function updateWishlistCount() {
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.querySelectorAll("#wish-count").forEach(w => w.innerText = wishlist.length);
+}
+updateWishlistCount();
+
+// End add to cart quantity system work
+
+
+// filter product work
+
+let selectedCategory = "All";
+let maxPrice = 5000;
+let sortOption = "none";
+let searchText = "";
+
+// MAIN FILTER FUNCTION
+function applyFilters() {
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        const cardCategory = card.getAttribute("data-category");
+        const cardPrice = parseInt(card.getAttribute("data-price"));
+        const cardTitle = card.querySelector(".title").innerText.toLowerCase();
+
+        const categoryMatch = (selectedCategory === "All" || cardCategory === selectedCategory);
+        const priceMatch = (cardPrice <= maxPrice);
+        const searchMatch = cardTitle.includes(searchText.toLowerCase());
+
+        if (categoryMatch && priceMatch && searchMatch) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    applySorting();
+}
+
+// CATEGORY CHANGE
+document.getElementById("filterCategory").addEventListener("change", function () {
+    selectedCategory = this.value;
+    applyFilters();
+});
+
+// PRICE CHANGE
+document.getElementById("priceRange").addEventListener("input", function () {
+    maxPrice = this.value;
+    document.getElementById("priceValue").innerText = maxPrice;
+    applyFilters();
+});
+
+// SORTING
+function applySorting() {
+    let container = document.querySelector(".cards-container");
+    let cards = [...document.querySelectorAll(".card")];
+
+    if (sortOption === "low-high") {
+        cards.sort((a, b) => a.dataset.price - b.dataset.price);
+    } else if (sortOption === "high-low") {
+        cards.sort((a, b) => b.dataset.price - a.dataset.price);
+    }
+
+    cards.forEach(card => container.appendChild(card));
+}
+
+document.getElementById("sortSelect").addEventListener("change", function () {
+    sortOption = this.value;
+    applyFilters();
+});
+
+// SEARCH
+document.getElementById("searchInput").addEventListener("input", function () {
+    searchText = this.value;
+    applyFilters();
+});
+
+// INIT
+applyFilters();
+
+// End Filter product work
+
+
+
+
+</script>
+
+
+
+</body>
+</html>

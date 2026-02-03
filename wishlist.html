@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+     background: white;
+      font-family: Arial; 
+    }
+
+.wish-item {
+     display:flex;
+      background:#eee;
+       padding:15px;
+        margin:10px 0;
+         border-radius:10px;
+    }
+.wish-item img {
+     width:80px;
+      margin-right:20px; 
+      border-radius:8px;
+     }
+
+button { 
+     padding:8px 12px; 
+     border:none; 
+     border-radius:6px;
+      cursor:pointer; 
+    }
+    
+.move-btn {
+     background:green; 
+     color:white;
+      margin-right:10px; 
+    }
+
+.remove-btn {
+     background:red;
+      color:white; 
+      }
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+     <img src="DN_logo-removebg-preview.png" alt="" class="navimglogo">
+     <input type="text" id="searchInput" placeholder="🔍  Search items…" >
+    <div class="menu-toggle" id="menuBtn">☰</div>
+    <ul class="nav-links" id="navLinks">
+  
+      <li><a href="home.html">🏠 Home </a></li>
+    <li><a href="#about">ℹ️ About</a></li>
+    <li><a href="product.html">🛍️ Products</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+    <li><a href="cart.html">🛒 Cart <span id="cart-count">0</span></a></li>
+      <button id="logoutbtnD" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+
+    </ul>
+  </nav>
+  
+  <div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeBtn">&times;</div>
+    <a href="home.html">🏠 Home</a>
+    <a href="#about">ℹ️ About</a>
+    <a href="product.html">🛍️ Products</a>
+    <a href="contact.html">📞 Contact</a>
+    <li><a href="wishlist.html">❤️ Wishlist <span id="wish-count">0</span></a></li>
+    <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+    <button id="logoutbtnM" class="logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+
+<h1>Your Wishlist Items</h1>
+<div id="wish-container"></div>
+
+<script>
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const box = document.getElementById("wish-container");
+
+function showWishlist() {
+    box.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        box.innerHTML = "<h2>No items in wishlist!</h2>";
+        return;
+    }
+
+    wishlist.forEach((item, index) => {
+        box.innerHTML += `
+            <div class="wish-item">
+                <img src="${item.image}">
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>Rs. ${item.price}</p>
+                </div>
+
+                <button class="move-btn" onclick="moveToCart(${index})">Move to Cart</button>
+                <button class="remove-btn" onclick="removeWish(${index})">Remove</button>
+            </div>
+        `;
+    });
+}
+
+function moveToCart(i) {
+    cart.push(wishlist[i]);
+    wishlist.splice(i, 1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    showWishlist();
+}
+
+function removeWish(i) {
+    wishlist.splice(i, 1);
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    showWishlist();
+}
+
+showWishlist();
+
+function updateWishlistCount() {
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.querySelectorAll("#wish-count").forEach(w => w.innerText = wishlist.length);
+}
+updateWishlistCount();
+
+
+
+
+</script>
+
+
+
+
+</body>
+</html>

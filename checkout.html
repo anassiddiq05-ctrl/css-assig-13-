@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+
+        .box {
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .placeOrderBtn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            font-size: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .placeOrderBtn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Checkout</h2>
+
+<div class="box">
+    <h3>Customer Details</h3>
+    <input id="name" type="text" placeholder="Full Name">
+    <input id="phone" type="text" placeholder="Phone Number">
+    <input id="address" type="text" placeholder="Address">
+</div>
+
+<div class="box">
+    <h3>Payment Method</h3>
+    <select id="payment">
+        <option value="COD">Cash on Delivery</option>
+        <option value="Card">Credit / Debit Card</option>
+    </select>
+</div>
+
+<button class="placeOrderBtn" onclick="placeOrder()">Place Order</button>
+
+<script>
+function placeOrder() {
+    let order = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        payment: document.getElementById("payment").value,
+        cart: JSON.parse(localStorage.getItem("cartItems")) || []
+    };
+
+    localStorage.setItem("orderData", JSON.stringify(order));
+
+    window.location.href = "order-success.html";
+}
+
+
+
+function placeOrder() {
+    let order = {
+        id: Date.now(),  // unique order id
+        date: new Date().toLocaleString(),
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        payment: document.getElementById("payment").value,
+        cart: cart
+    };
+
+    // ------- Multiple orders store karega -------
+    let orderHistory = JSON.parse(localStorage.getItem("orderHistory")) || [];
+    orderHistory.push(order);
+
+    localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+
+    // Clear cart
+    localStorage.removeItem("cartItems");
+
+    window.location.href = "order-success.html";
+}
+
+</script>
+
+</body>
+</html>
